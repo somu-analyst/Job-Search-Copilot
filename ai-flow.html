@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Job Search Copilot: input to output</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#0d1210;overflow:hidden;font-family:Sora,sans-serif;color:#e9f0ec}
+#st{width:1920px;height:1080px;position:absolute;left:50%;top:50%;transform-origin:center}
+.radar{position:absolute;left:640px;top:560px;width:1400px;height:1400px;margin:-700px;border-radius:50%;background:conic-gradient(from 0deg,rgba(12,170,65,.10),transparent 16%);animation:sp 10s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#flow{position:absolute;left:60px;right:60px;top:28px;height:110px;display:flex;justify-content:space-between;align-items:center}
+#flow:before{content:"";position:absolute;left:40px;right:40px;top:40px;height:10px;border-radius:6px;background:repeating-linear-gradient(90deg,#1c2622 0 14px,#24302b 14px 28px);animation:mv 1s linear infinite}@keyframes mv{to{background-position:28px 0}}
+#bar{position:absolute;left:40px;top:40px;height:10px;border-radius:6px;width:0;background:linear-gradient(90deg,#2f6fb0,#0caa41,#ffd54a);box-shadow:0 0 18px #0caa41;transition:width 1.2s cubic-bezier(.5,0,.2,1)}#bar:after{content:'';position:absolute;right:-10px;top:-7px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 0 20px 8px #0caa41}
+.fs{position:relative;z-index:1;text-align:center;width:150px;opacity:.45;transition:.4s}
+.fs i{display:block;margin:0 auto;width:88px;height:88px;border-radius:50%;background:#2c3a34;font-style:normal;font-size:40px;line-height:88px;position:relative}.fs i:before{content:'';position:absolute;inset:5px;border-radius:50%;background:#16201c;z-index:-1}.fs i{z-index:0;isolation:isolate}
+.fs b{font-size:19px}.tags{position:absolute;left:50%;transform:translateX(-50%);top:128px;display:flex;gap:4px;white-space:nowrap}.tg2{font:700 12px 'JetBrains Mono';padding:2px 6px;border-radius:6px;color:#0d1210}.g{background:#e8740c}.m{background:#0caa41}.r{background:#4f8fd6}.e{background:#ffd54a}.t{background:#e86fb0}.h{background:#e9f0ec}#leg{position:absolute;left:540px;bottom:24px;display:flex;gap:10px;font-size:15px;color:#93a39b}#leg span{display:flex;gap:5px;align-items:center}.fs.ai b{color:#0caa41}
+.fs.on{opacity:1;transform:translateY(-4px) scale(1.15)}.fs.on i{background:var(--c);animation:pu 1s ease-in-out infinite alternate}@keyframes pu{to{filter:drop-shadow(0 0 16px var(--c)) brightness(1.3)}}.fs.done i{background:var(--c)}.fs.on b{color:#fff;text-shadow:0 0 12px var(--c)}.fs.done{opacity:.85}
+#clock{position:absolute;left:70px;top:205px;font:800 64px Sora;color:#ffd54a}
+#cap{position:absolute;left:70px;top:282px;width:1060px;font-size:40px;font-weight:700;line-height:1.25}
+#cap em{font-style:normal;color:#0caa41}
+#stage{position:absolute;left:70px;top:405px;width:1180px;height:620px}
+.card{position:absolute;width:104px;height:40px;border-radius:8px;background:#e8eef0;transition:all .8s cubic-bezier(.3,1.4,.5,1)}
+.card:before{content:attr(data-j);position:absolute;left:8px;top:4px;font:700 13px 'JetBrains Mono';color:#2f6fb0}
+.card:after{content:"";position:absolute;left:8px;top:26px;width:50px!important;width:80px;height:5px;background:#b9c4c0;border-radius:3px}
+.card.junk{background:#3a2a24;opacity:.0;transform:translateY(120px) rotate(25deg)!important}
+.card .sc{position:absolute;right:6px;bottom:4px;font:700 13px 'JetBrains Mono';color:#0d1210;opacity:0}
+.card.scored .sc{opacity:1}.card.top{background:#0caa41;box-shadow:0 0 18px #0caa41}
+.card.fade{opacity:.12}#src{position:absolute;left:0;top:0;width:1180px;height:120px}.sr{position:absolute;top:0;width:170px;text-align:center;opacity:0;transform:translateY(-20px);transition:.5s}.sr.on{opacity:1;transform:none}.sri{width:74px;height:74px;margin:0 auto;border-radius:50%;background:#16201c;border:3px solid #2f6fb0;font-size:38px;line-height:74px;box-shadow:0 0 16px rgba(47,111,176,.5)}.sr b{display:block;font-size:16px;margin-top:4px}.cnt{position:absolute;right:30px;top:-6px;background:#0caa41;color:#0d1210;border-radius:999px;font:800 13px 'JetBrains Mono';padding:2px 7px}#inbox{position:absolute;left:1000px;top:-60px;font:800 26px Sora;color:#ffd54a}#mood{position:absolute;left:1150px;top:285px;font-size:90px;filter:drop-shadow(0 0 20px rgba(255,213,74,.5))}@keyframes bo{0%{transform:scale(.2) rotate(-20deg)}60%{transform:scale(1.25) rotate(8deg)}100%{transform:none}}#res{position:absolute;left:940px;top:0;width:230px;height:330px;background:#fff;color:#111;border-radius:12px;padding:16px;box-sizing:border-box;font-size:14px;opacity:0;transition:.6s;box-shadow:0 0 30px rgba(12,170,65,.6)}#res.on{opacity:1}#res b{font-size:20px}#res p{margin:5px 0;background:#e9f5ee;border-radius:5px;padding:3px 6px}#res .ln{animation:fl 1s infinite alternate}@keyframes fl{to{background:#7fe0a0}}#beam{position:absolute;left:910px;top:0;width:30px;height:330px;background:linear-gradient(90deg,transparent,#0caa41);opacity:0;animation:bm .7s infinite alternate}@keyframes bm{to{opacity:.7}}
+#side{position:absolute;right:60px;top:205px;width:520px;height:815px;border:2px solid #24302b;border-radius:22px;background:rgba(22,32,28,.7);padding:26px;box-sizing:border-box}
+#side h3{margin:0 0 14px;font-size:24px;color:#93a39b;letter-spacing:.08em}
+.chip{display:flex;gap:12px;align-items:center;padding:4px 12px;border-radius:12px;margin-bottom:5px;background:#121a17;border:2px solid #24302b;opacity:.35;transition:.5s}
+.chip span{font-size:24px}.chip b{display:block;font-size:17px}.chip small{color:#93a39b;font-size:14px}#aib{border-radius:18px;padding:18px;margin-bottom:14px;background:#10201a;border:3px solid #0caa41;box-shadow:0 0 30px rgba(12,170,65,.35);min-height:190px;box-sizing:border-box;transition:.4s}#aib.idle{border-color:#2c3a34;box-shadow:none}#aib .ah{font:800 15px 'JetBrains Mono';color:#0caa41;letter-spacing:.1em}#aib .am{font:800 30px Sora;margin:6px 0 12px}#aib .io{display:flex;align-items:center;gap:10px;font-size:17px}#aib .io div{flex:1;background:#16201c;border-radius:10px;padding:10px;min-height:56px}#aib .io i{font-style:normal;font-size:26px;color:#0caa41}#aib .io small{display:block;color:#93a39b;font-size:13px;margin-bottom:3px}.per{position:absolute;width:540px;height:560px;border-radius:26px;background:#16201c;border:2px solid #2c3a34;padding:30px;box-sizing:border-box;opacity:0;transition:.7s;font-size:24px;line-height:1.5}.per.on{opacity:1}.scn{padding:0!important;overflow:hidden}.scn h2,.scn div.bad,.scn div.good{margin-left:26px;margin-right:20px}.pic{position:relative;height:250px;background:linear-gradient(180deg,#1b2a3a,#14201b);margin-bottom:8px}.pic .wall{position:absolute;right:24px;top:16px;font-size:44px}.pic .clk{position:absolute;left:20px;top:16px;font:800 22px 'JetBrains Mono';color:#ffd54a}.pic .who{position:absolute;left:50px;bottom:10px;font-size:120px}.pic .cup{position:absolute;left:190px;bottom:18px;font-size:40px}.ml{position:absolute;top:-40px;font-size:30px;animation:rain 2.6s linear infinite}@keyframes rain{to{transform:translateY(300px) rotate(30deg);opacity:.2}}.pile{position:absolute;font-size:44px}.q{position:absolute;top:40px;font-size:40px;animation:bo 1.4s infinite alternate}.bub{position:absolute;right:20px;bottom:24px;background:#fff;color:#111;border-radius:16px;padding:8px 14px;font:700 18px Sora}.per .f{font-size:90px}.per h2{margin:6px 0;font-size:34px}.per .bad{color:#e8740c}.per .good{color:#0caa41}
+.chip.on{opacity:1;border-color:#0caa41;box-shadow:0 0 20px rgba(12,170,65,.5);transform:translateX(-8px)}
+.chip.rule.on{border-color:#2f6fb0;box-shadow:0 0 20px rgba(47,111,176,.5)}
+.chip.safe.on{border-color:#e8740c;box-shadow:0 0 20px rgba(232,116,12,.5)}
+.chip .tg{margin-left:auto;font:700 13px 'JetBrains Mono';padding:3px 8px;border-radius:6px;background:#0caa41;color:#0d1210}
+.chip.rule .tg{background:#2f6fb0;color:#fff}.chip.safe .tg{background:#e8740c}.chip.tune .tg{background:#e86fb0}
+.phone{position:absolute;width:300px;height:520px;border-radius:40px;border:6px solid #3a4a43;background:#111;left:820px;top:40px;opacity:0;transition:.6s;padding:46px 18px;box-sizing:border-box}
+.phone.on{opacity:1}
+.msg{background:#1f2c27;border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:15px;opacity:0;transform:translateY(20px);transition:.5s}
+.msg.on{opacity:1;transform:none}.msg b{color:#0caa41}
+.bul{position:absolute;left:0;width:760px;font-size:24px;padding:14px 18px;border-radius:12px;background:#16201c;border-left:6px solid #0caa41;opacity:0;transition:.6s}
+.bul.on{opacity:1}.bul .st{float:right;font:800 20px 'JetBrains Mono'}
+.bul.cut{border-left-color:#e8740c;text-decoration:line-through;color:#93a39b}
+.loopc{position:absolute;left:0;top:0;width:760px;height:600px}
+#ft{position:absolute;bottom:22px;left:70px;color:#6f7f77;font-size:20px}
+#ex{position:absolute;bottom:22px;right:60px;color:#6f7f77;font-size:18px}
+#pp{position:absolute;right:600px;top:212px;background:none;border:2px solid #2c3a34;color:#93a39b;border-radius:999px;padding:8px 16px;font:700 16px Sora;cursor:pointer}
+</style></head><body><div id="st">
+<div class="radar"></div>
+<div id="flow"><div id="bar"></div></div>
+<div id="leg"><span><i class="tg2 g">&nbsp;</i>Guardrail</span><span><i class="tg2 m">&nbsp;</i>AI model / LLM</span><span><i class="tg2 r">&nbsp;</i>RAG search</span><span><i class="tg2 e">&nbsp;</i>Evaluation</span><span><i class="tg2 t">&nbsp;</i>Planned (LoRA, MCP)</span><span><i class="tg2 h">&nbsp;</i>Human in the loop</span></div><div id="mood"></div><div id="clock">7:00 AM</div><div id="cap"></div>
+<div id="stage"></div>
+<div id="side"><div id="aib" class="idle"></div><h3>ALL PARTS</h3><div id="chips"></div></div>
+<button id="pp">❚❚ Pause</button>
+<div id="ft">Built by Somu · github.com/somu-analyst</div>
+<div id="ex">Example morning · job counts are illustrative</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const F=[["📥","Collect","#2f6fb0"],["🧹","Clean","#2f6fb0"],["🎯","Score","#0caa41",1],["📲","Send","#ffd54a"],["🤖","Agent","#0caa41",1],["🛡️","Verify","#e8740c"],["🔁","Repeat","#2f6fb0"]];
+const TG=[[["g","safe fetch"],["t","MCP next"]],[["g","injection=data"]],[["m","🤗 embed"],["r","hybrid"]],[["h","top picks"]],[["m","LLM"],["r","RAG"],["t","MCP next"]],[["g","citations"],["e","eval"]],[["e","golden set"],["t","LoRA next"]]];
+$("flow").innerHTML+=F.map(([i,t,c,a],k)=>`<div class="fs ${a?"ai":""}" id="f${k}" style="--c:${c}"><i>${i}</i><b>${t}</b><div class="tags">${TG[k].map(([c,x])=>`<span class="tg2 ${c}">${x}</span>`).join("")}</div></div>`).join("");
+const CH=[["fetch","📨","Job boards + email alerts","Greenhouse, Lever, Workday","rule","RULES"],
+["clean","🧹","Strip HTML & hidden text","duplicates out, injection = data","safe","SAFE"],
+["emb","🤗","all-MiniLM-L6-v2","Hugging Face · meaning of each post","ai","AI"],
+["fts","🔎","Keyword index (FTS5)","+ vectors, fused with RRF","rule","RULES"],
+["rr","🤗","ms-marco-MiniLM reranker","Hugging Face · picks your best lines","ai","AI"],
+["llm","✨","Gemini Flash","writes bullets, ≤ 6 agent steps","ai","AI"],
+["cite","🛡️","Citation check","no source line = cut","safe","SAFE"],
+["mcp","🔌","MCP tool server","planned: jobs, resume, tracker as tools","tune","NEXT"],["tg","📲","Telegram + web","you tap Save — nothing sent alone","rule","RULES"]];
+$("chips").innerHTML=CH.map(([id,ic,t,s,k,g])=>`<div class="chip ${k}" id="c_${id}"><span>${ic}</span><div><b>${t}</b><small>${s}</small></div><em class="tg">${g}</em></div>`).join("");
+const S=$("stage");let T=[],paused=false;
+const at=(ms,fn)=>T.push(setTimeout(fn,ms+O));
+function chips(...on){document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",on.includes(c.id.slice(2))))}
+function step(k,clock,cap){document.querySelectorAll(".fs").forEach((f,i)=>{f.classList.toggle("on",i===k);f.classList.toggle("done",i<k)});
+ $("bar").style.width=(k/(F.length-1))*(1800-80)+"px";$("clock").textContent=(k>=0?F[k][0]+" ":"")+clock;const md=$("mood");md.textContent=["😩","😴","🧐","🤔","😍","🤖","😎","🎉"][k+1];md.style.animation="none";md.offsetWidth;md.style.animation="bo .7s";$("cap").innerHTML=cap}
+function ai(h,m,i,o){const b=$('aib');if(!m){b.className='idle';b.innerHTML='<div class=ah>NO AI IN THIS STEP</div><div class=am style="color:#93a39b">'+h+'</div>';return}b.className='';b.innerHTML=`<div class=ah>🤖 AI AT WORK · ${h}</div><div class=am>${m}</div><div class=io><div><small>IN</small>${i}</div><i>➜</i><div><small>OUT</small>${o}</div></div>`}
+let cards=[];let O=0;
+function intro(){T.forEach(clearTimeout);T=[];O=0;S.innerHTML="";cards=[];
+ step(-1,"Two people","One tool between <em>the job seeker</em> and <em>the hiring manager</em>.");chips();ai("rules first, AI where it helps");
+ S.innerHTML=`<div class="per scn" style="left:0;top:0"><div class="pic"><span class="wall">🌙</span><span class="clk">11:48 PM</span><span class="who">🧑‍💻</span><span class="cup">☕</span>${Array.from({length:14},(_,i)=>`<span class="ml" style="left:${20+(i*37)%420}px;animation-delay:${i*.18}s">📧</span>`).join("")}<span class="bub">“rewrite it… again?” 😩</span></div><h2>Job seeker</h2><div class="bad">100 posts a day, most don't fit</div><div class="bad">same resume rewritten for each one</div><div class="good">wants: the right jobs + a resume that fits</div></div>
+ <div class="per scn" style="left:620px;top:0"><div class="pic"><span class="wall">🏢</span><span class="clk">250 resumes</span><span class="who">🧑‍💼</span>${Array.from({length:9},(_,i)=>`<span class="pile" style="left:${250+i*8}px;top:${150-i*9}px">📄</span>`).join("")}<span class="q" style="left:330px">🤖?</span><span class="bub">“is any of this real?” 🤨</span></div><h2>Hiring manager</h2><div class="bad">AI-written resumes, big claims</div><div class="bad">no way to check what's true</div><div class="good">wants: fit + proof for every claim</div></div>`;
+ S.querySelectorAll(".per").forEach((x,i)=>setTimeout(()=>x.classList.add("on"),300+i*600));
+ T.push(setTimeout(()=>{O=0;run()},6000))}
+function run(){T.forEach(clearTimeout);T=[];S.innerHTML="";cards=[];
+ // 1 collect
+ step(0,"7:00 AM","Overnight, <em>100 new jobs</em> pour in from <em>6 sources</em>.");chips("fetch");ai("Collect = plain Python: APIs, web pages, email");
+ const SRC=[["🌐","Job boards"],["🏢","Workday"],["🔌","Greenhouse · Lever"],["🤝","Vendors"],["👥","Google groups"],["📧","Gmail alerts"]];
+ S.insertAdjacentHTML("beforeend",`<div id="src">${SRC.map(([ic,t],i)=>`<div class="sr" style="left:${i*190}px"><div class="sri">${ic}</div><b>${t}</b><span class="cnt">0</span></div>`).join("")}</div><div id="inbox">📥 Inbox <b id="ib">0</b></div>`);
+ S.querySelectorAll(".sr").forEach((x,i)=>at(i*150,()=>x.classList.add("on")));
+ for(let i=0;i<100;i++){const c=document.createElement("div");c.className="card";c.dataset.j="Job-"+(i+1);c.innerHTML='<span class="sc"></span>';
+  c.style.left=((i%6)*190+40)+"px";c.style.top="20px";c.style.opacity=0;c.style.transform="scale(.3)";S.appendChild(c);cards.push(c);
+  at(900+i*30,()=>{c.style.left=(i%10)*114+"px";c.style.top=(150+Math.floor(i/10)*44)+"px";c.style.opacity=1;c.style.transform="none";$("ib").textContent=i+1;const n=S.querySelectorAll(".cnt")[i%6];n.textContent=+n.textContent+1;S.querySelectorAll(".sri")[i%6].animate([{transform:"scale(1.25)"},{transform:"scale(1)"}],250)})}
+ // 2 clean
+ at(5200,()=>{step(1,"7:01 AM","Rules clean them: <em>duplicates, dead links, junk text</em> removed.");chips("clean");ai("Clean = rules: strip HTML, hidden text, duplicates");
+  cards.forEach((c,i)=>{if(i%3===2){c.classList.add("junk");c.style.opacity=0}})});
+ // 3 score
+ at(9500,()=>{step(2,"7:02 AM","<em>AI reads each post</em> and scores it against <em>your</em> resume.");chips("emb","fts");ai("Score","🤗 all-MiniLM-L6-v2 + keyword index","100 job posts + your resume","a fit score per job, best first");
+  S.querySelector("#src")?.remove();S.querySelector("#inbox")?.remove();const live=cards.filter(c=>!c.classList.contains("junk"));const r=document.createElement("div");r.id="res";r.innerHTML=`<b>📄 Alex Rivera</b><div style="color:#666">sample resume · Python AI engineer</div><p class=ln>Python + FastAPI services</p><p>RAG search over docs</p><p class=ln>LLM evals + pytest</p><p>vector databases</p><div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:4px">${[["m","🤗 embed"],["r","RAG"],["m","LLM"],["t","LoRA next"]].map(([c,x])=>`<span class="tg2 ${c}">${x}</span>`).join("")}</div>`;S.appendChild(r);const bm=document.createElement("div");bm.id="beam";S.appendChild(bm);setTimeout(()=>r.classList.add("on"),50);
+  live.forEach((c,i)=>at(i*35,()=>{c.querySelector(".sc").textContent=(40+((i*37)%59));c.classList.add("scored")}));
+  at(live.length*35+600,()=>{live.sort((a,b)=>b.querySelector(".sc").textContent-a.querySelector(".sc").textContent);
+   live.forEach((c,i)=>{c.style.left=(i%8)*114+"px";c.style.top=Math.floor(i/8)*46+"px";if(i<5)c.classList.add("top");else c.classList.add("fade")})})});
+ // 4 send
+ at(16000,()=>{step(3,"7:05 AM","Your <em>top 5</em> go to your phone. Best fit first.");S.querySelector("#res")?.remove();S.querySelector("#beam")?.remove();chips("tg");ai("Send = Telegram + web, top picks only");
+  const ph=document.createElement("div");ph.className="phone";ph.innerHTML=["Senior Python AI Engineer · <b>fit 98</b>","LLM Platform Engineer · <b>fit 95</b>","ML Engineer, RAG · <b>fit 93</b>","Applied AI Developer · <b>fit 91</b>","Python Backend + AI · <b>fit 90</b>"].map(t=>`<div class="msg">${t}</div>`).join("");
+  S.appendChild(ph);at(50,()=>ph.classList.add("on"));ph.querySelectorAll(".msg").forEach((m,i)=>at(400+i*350,()=>m.classList.add("on")));
+  cards.forEach((c,i)=>{if(c.classList.contains("top"))at(300,()=>{c.style.left="700px";c.style.top=(60+[...S.querySelectorAll(".top")].indexOf(c)*70)+"px";c.style.opacity=0})})});
+ // 5 agent
+ at(21500,()=>{step(4,"9:12 AM","You tap <em>Apply helper</em>. The agent goes to work.");chips("rr","llm");ai("Agent","🤗 reranker + ✨ Gemini Flash","the job's real asks + your resume lines","bullets, each with a source [n]");
+  S.innerHTML=`<div class="per on" style="left:0;top:0;width:300px;height:560px;font-size:17px;padding:18px"><div style="font-size:40px">📄</div><b style="font-size:20px">Job: Senior Python AI Engineer</b>${["Python + FastAPI","build RAG / LLM features","vector search","testing & evals"].map((x,i)=>`<div class="ask" style="background:#121a17;border-radius:8px;padding:7px;margin:8px 0;transition:.4s">ask ${i+1}: ${x}</div>`).join("")}</div>
+  <svg style="position:absolute;left:310px;top:0" width="560" height="560" viewBox="0 0 560 560"><circle cx="280" cy="280" r="190" fill="none" stroke="#24302b" stroke-width="8" stroke-dasharray="4 12"/>
+  <circle id="ag" cx="280" cy="90" r="14" fill="#0caa41" style="filter:drop-shadow(0 0 14px #0caa41)"/>
+  <circle cx="280" cy="280" r="92" fill="#10201a" stroke="#0caa41" stroke-width="4" style="filter:drop-shadow(0 0 20px rgba(12,170,65,.6))"/><text x="280" y="300" text-anchor="middle" font-size="80">🤖</text>
+  <text x="280" y="550" text-anchor="middle" fill="#93a39b" font-size="20">✨ Gemini Flash · max 6 steps</text>
+  ${[["🧭","Plan"],["🔧","Use a tool"],["📖","Read result"],["🔗","Cite sources"]].map(([ic,l],i)=>{const an=-Math.PI/2+i*Math.PI/2,x=280+190*Math.cos(an),y=280+190*Math.sin(an);return`<g class="lp" id="lp${i}"><circle cx="${x}" cy="${y}" r="44" fill="#16201c" stroke="#2c3a34" stroke-width="4"/><text x="${x}" y="${y+12}" text-anchor="middle" font-size="34">${ic}</text><text x="${x}" y="${y+(i==2?-56:66)}" text-anchor="middle" fill="#e9f0ec" font-size="18" font-weight="700">${l}</text></g>`}).join("")}</svg>
+  <div class="per on" style="left:880px;top:0;width:300px;height:560px;font-size:17px;padding:18px"><div style="font-size:40px">📄</div><b style="font-size:20px">Alex's resume</b><div style="color:#93a39b;font-size:14px">🤗 reranker picks the best lines</div>${["Python + FastAPI APIs","RAG search over docs","LLM chat assistant","pytest + eval suite","Docker deploys"].map((x,i)=>`<div class="rl" style="background:#121a17;border-radius:8px;padding:7px;margin:8px 0;transition:.4s">${x} <b class="cn" style="color:#0caa41;opacity:0">[${[1,2,3,4,0][i]}]</b></div>`).join("")}</div>`;
+  let k=0;const ag=$("ag"),asks=S.querySelectorAll(".ask"),rl=S.querySelectorAll(".rl");
+  const spin=()=>{const an=-Math.PI/2+k*Math.PI/2;ag.setAttribute("cx",280+190*Math.cos(an));ag.setAttribute("cy",280+190*Math.sin(an));
+   S.querySelectorAll(".lp circle").forEach((c,i)=>{c.setAttribute("stroke",i===k%4?"#0caa41":"#2c3a34");c.style.filter=i===k%4?"drop-shadow(0 0 12px #0caa41)":""});
+   const j=Math.floor(k/2);if(j<4){asks[j].style.background="#1d4a2e";rl[j].style.background="#1d4a2e";rl[j].querySelector(".cn").style.opacity=1}
+   k++};
+  for(let i=0;i<9;i++)at(300+i*600,spin)});
+ // 6 verify
+ at(27500,()=>{step(5,"9:13 AM","Every bullet must point to <em>your own resume line</em>. No proof → cut.");chips("cite","clean");ai("Verify = code check, not AI: no source line → cut");
+  S.innerHTML="";const B=[["Built FastAPI services in Python [1]",1],["Shipped RAG search over documents [2]",1],["Added LLM evals that run in CI [4]",1],["Wrote pytest suites for the APIs [4]",1],["Built a chat assistant with tool calls [3]",1]];
+  B.forEach(([t,ok],i)=>{const d=document.createElement("div");d.className="bul";d.style.top=i*112+"px";d.innerHTML=t+`<span class="st"></span>`;S.appendChild(d);
+   at(300+i*700,()=>d.classList.add("on"));at(700+i*700,()=>{const s=d.querySelector(".st");if(ok){s.textContent="✓ VERIFIED";s.style.color="#0caa41"}else{s.textContent="✗ NO PROOF";s.style.color="#e8740c";d.classList.add("cut")}})})});
+ // 7 repeat
+ at(34000,()=>{step(6,"9:14 AM","You read it, tap <em>Save</em>. Tomorrow at 7:00 it starts again.");chips("tg");
+  S.innerHTML=`<div style="font-size:30px;line-height:1.9;margin-top:20px">
+   <div>⏱️ first answer <b style="color:#0caa41;font-size:46px">123 s → 24 s</b></div>
+   <div>🚫 uncited bullets kept <b style="color:#e8740c;font-size:46px">0</b></div>
+   <div>🔒 DB questions answered right <b style="color:#2f6fb0;font-size:46px">33 / 35</b></div>
+   <div>🧪 automated tests <b style="color:#ffd54a;font-size:46px">360+</b></div></div>`});
+ at(40500,()=>{step(5,"Before release","How we <em>evaluate the agent</em> and the app.");chips("cite");ai("Evaluation = tests, not opinions");
+  S.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:22px">${[["📝","50-question golden set","30 tool · 10 evidence · 5 unanswerable · 5 injection","e"],["🗄️","Ask-your-jobs answers","33 / 35 right on the test DB","e"],["🔗","Uncited bullets kept","0 — the check cuts them","g"],["🧪","Automated tests","360+ before each change","e"],["⏱️","Speed","first answer 123 s → 24 s","m"],["🎯","Next: LoRA fine-tuning + MCP","planned, not built yet","t"]].map(([i,t,d,c])=>`<div style="background:#16201c;border-radius:16px;padding:18px;border-left:8px solid var(--x)" class="ev ${c}x"><span style="font-size:34px">${i}</span> <b>${t}</b><div style="color:#93a39b">${d}</div></div>`).join("")}</div>`;
+  S.querySelectorAll(".ev").forEach(d=>d.style.setProperty("--x",getComputedStyle(document.querySelector(".tg2."+[...d.classList].find(c=>c.endsWith("x")).slice(0,-1))).backgroundColor))});
+ at(46500,()=>{step(6,"9:16 AM","Apply from the <em>web portal</em> or the <em>phone app</em>. Gmail keeps score.");chips("tg","llm");ai("Apply kit","✨ Gemini Flash + your resume","the job + verified bullets","resume .docx · cover letter · who to contact");
+  const box=(l,ic,t,items)=>`<div class="per on" style="left:${l}px;top:0;width:370px;height:540px;font-size:19px;padding:22px"><div style="font-size:46px">${ic}</div><h2 style="font-size:26px">${t}</h2>${items.map(x=>`<div style="background:#121a17;border-radius:10px;padding:8px 10px;margin:7px 0">${x}</div>`).join("")}</div>`;
+  S.innerHTML=box(0,"💻","Web portal",["🗂️ job board, best fit first","📝 Resume Studio: tailor + check","📄 download resume .docx","✉️ cover letter drafted <span class='tg2 m'>LLM</span>","👥 who to contact (outreach list)"])+
+   box(395,"📱","Phone app (Telegram)",["🔔 top picks each morning","🤖 Apply helper <span class='tg2 m'>agent</span>","💬 Ask your jobs <span class='tg2 r'>RAG</span>","🎤 interview prep <span class='tg2 m'>LLM</span>","✅ you tap Save — never auto-sent <span class='tg2 h'>human</span>"])+
+   box(790,"📧","Gmail (read-only use)",["📥 job alert emails → new jobs","📬 employer replies → status","🔄 Applied → Interview → Offer","🔒 mail text = data, never orders <span class='tg2 g'>guardrail</span>"]);
+  S.querySelectorAll(".per").forEach((x,i)=>{x.style.opacity=0;setTimeout(()=>x.style.opacity=1,200+i*500)})});
+ at(52500,()=>{step(6,"9:20 AM","What the <em>hiring manager</em> receives.");chips();ai("Output","resume tailored to this job","4 asks kept","every bullet traceable to the candidate's own resume");
+  S.innerHTML=`<div class="per on" style="left:0;top:0;width:1140px;height:440px"><div style="font-size:60px">🧑‍💼📄</div><h2>A resume that matches <span class="good">this</span> job</h2>
+  <div class="good">✓ every bullet comes from the candidate's real experience</div><div class="good">✓ no invented skills: any line without proof is cut before you see it</div><div class="good">✓ the candidate read it and pressed Send themselves</div></div>`});
+ at(58500,()=>{step(6,"Every day","Production, not a demo.");chips("tg","cite","clean");ai("runs itself on a cloud server");
+  S.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;font-size:24px">${[["☁️","Cloud server","runs every morning on its own"],["🧪","360+ tests","run before each change"],["🔒","Read-only database","SELECT only, 50-row cap"],["🛡️","Injection = data","job text can't give orders"],["🔑","Keys out of git","login on AI endpoints"],["🎯","Next, not built yet","LoRA fine-tuning on our data"]].map(([i,t,d])=>`<div style="background:#16201c;border-radius:16px;padding:20px"><span style="font-size:40px">${i}</span> <b>${t}</b><div style="color:#93a39b">${d}</div></div>`).join("")}</div>`});
+ at(65000,intro);
+}
+$("pp").onclick=()=>{paused=!paused;if(paused){T.forEach(clearTimeout);T=[];$("pp").textContent="▶ Play"}else{$("pp").textContent="❚❚ Pause";intro()}};
+const fit=()=>{const z=Math.min(innerWidth/1920,innerHeight/1080);$("st").style.transform=`translate(-50%,-50%) scale(${z})`};fit();onresize=fit;
+intro();
+</script></body></html>
